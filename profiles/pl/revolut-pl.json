@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "Revolut · płatności po polsku",
+  "package": "com.revolut.revolut",
+  "bankMatch": {
+    "bank": "Revolut",
+    "purchaseCodes": "CARD_PAYMENT",
+    "typeLabels": "CARD_PAYMENT=Płatność kartą|TOPUP=Zasilenie"
+  },
+  "rules": [
+    {
+      "title": "*",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "Zapłacono {value} w: {rest}",
+      "sign": "unsigned",
+      "payee": "{rest} w: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem"
+    }
+  ],
+  "about": {
+    "status": "described"
+  }
+}

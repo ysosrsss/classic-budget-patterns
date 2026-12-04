@@ -1,0 +1,59 @@
+name: Wzór powiadomień banku / Bank notification profile
+description: Prześlij profil z „Udostępnij lub zapisz profil…”, żeby trafił do katalogu. Send a profile shared from the app so it can join the catalog.
+title: "Wzór: "
+labels: ["notification-profile"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        W aplikacji otwórz **Profile powiadomień → twój profil → Udostępnij lub zapisz profil…** i wklej tekst poniżej (albo załącz zapisany plik).
+        Przykłady w profilu są już zamaskowane: kwoty, sklepy, konta i inny tekst są podmienione, zostaje tylko układ. Sprawdź to jeszcze raz przed wysłaniem.
+
+        In the app open **Notification profiles → your profile → Share or save the profile…** and paste the text below (or attach the saved file).
+        Examples in the profile are already masked; only the layout is left. Please check before sending.
+  - type: input
+    id: bank
+    attributes:
+      label: Bank lub aplikacja płatnicza / Bank or payment app
+      placeholder: "np. Erste Bank Polska, mBank, Chase"
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Kraj i język powiadomień / Country and notification language
+      placeholder: "np. Polska, polski"
+    validations:
+      required: true
+  - type: textarea
+    id: profile
+    attributes:
+      label: Profil (JSON) / Profile (JSON)
+      description: Tekst z „Udostępnij…” albo załączony plik .json. Text from "Share…" or an attached .json file.
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: tested
+    attributes:
+      label: Czy profil rozpoznał prawdziwe powiadomienia? / Did it recognize real notifications?
+      options:
+        - "Tak, kilka różnych transakcji / Yes, several transactions"
+        - "Tak, jedną / Yes, one"
+        - "Jeszcze nie / Not yet"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Uwagi / Notes
+      description: "Np. które rodzaje powiadomień nie są rozpoznawane (BLIK, przelew, wpłata). E.g. which notifications are not recognized."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Prywatność / Privacy
+      options:
+        - label: "Sprawdziłem(-am), że w tekście nie ma moich danych (imion, numerów kont, kwot). I checked the text holds none of my data."
+          required: true
+        - label: "Zgadzam się na publikację profilu na licencji CC0 (domena publiczna). I agree to publish the profile under CC0 (public domain)."
+          required: true

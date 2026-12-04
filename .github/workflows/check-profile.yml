@@ -1,0 +1,53 @@
+# Checks every notification-profile issue (from the form or from the e-mail script) with tools/validate.js:
+# one comment with the result (updated on edit) and a label. Unmasked digits close the issue and ask the owner
+# to delete it, because GitHub keeps edit history and only an admin can delete an issue.
+name: Check profile
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'notification-profile')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const v = require(`${process.env.GITHUB_WORKSPACE}/tools/validate.js`);
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+            // The form puts each field under "### <label>"; read only the profile field when it is there.
+            const sections = body.split(/^### /m);
+            const field = sections.find(s => s.startsWith('Profil (JSON)')) || body;
+            const result = v.validateProfile(v.extractProfile(field));
+            const leak = result.errors.some(e => e.includes('niezamaskowane'));
+            const marker = '<!-- profile-check -->';
+            let text = marker + '\n' + v.report(result);
+            if (leak) {
+              text += '\n\nZgłoszenie zamknięte, bo może zawierać prawdziwe kwoty lub numery. '
+                + 'Właściciel repozytorium usunie je ręcznie. Udostępnij profil z aplikacji jeszcze raz '
+                + '(przykłady są wtedy maskowane) i załóż nowe zgłoszenie.';
+            }
+            const { owner, repo } = context.repo;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: issue.number });
+            const mine = comments.find(c => c.user.type === 'Bot' && c.body.startsWith(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body: text });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: text });
+            const status = ['format-ok', 'do-przejrzenia', 'do-poprawy', 'dane-osobowe'];
+            const label = leak ? 'dane-osobowe' : !result.ok ? 'do-poprawy' : result.warnings.length ? 'do-przejrzenia' : 'format-ok';
+            for (const old of status) {
+              if (old !== label && issue.labels.some(l => l.name === old)) {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: issue.number, name: old });
+              }
+            }
+            await github.rest.issues.addLabels({ owner, repo, issue_number: issue.number, labels: [label] });
+            if (leak) await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'not_planned' });

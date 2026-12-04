@@ -1,0 +1,25 @@
+// node tools/test/run.js — the validator on the catalog and on invented examples (good and leaking).
+const fs = require('fs');
+const path = require('path');
+const v = require('../validate.js');
+let failed = 0;
+function expect(label, ok) { console.log((ok ? 'PASS ' : 'FAIL ') + label); if (!ok) failed++; }
+for (const f of fs.readdirSync(path.join(__dirname, '../../profiles/pl'))) {
+  const r = v.validateProfile(fs.readFileSync(path.join(__dirname, '../../profiles/pl', f), 'utf8'));
+  expect('catalog ' + f + ' valid', r.ok);
+}
+const rule = { title: 'Blokada kwoty pod transakcję', direction: 'out', currency: 'PLN', amount: 'Kwota: {value}', payee: 'Lokalizacja: {value}', account: 'Konto: {value}' };
+const make = ex => JSON.stringify({ version: 1, name: 'Test', package: 'pl.example.bank', rules: [Object.assign({}, rule, { example: ex })] });
+const good = v.validateProfile(make(['Kwota: 12,34 PLN', 'Konto: 00..0000', 'Lokalizacja: SKLEP', 'Data: 00.00.0000 ▒▒▒']));
+expect('masked example accepted without warnings', good.ok && good.warnings.length === 0);
+const big = v.validateProfile(make(['Kwota: 1 234,56 PLN']));
+expect('masked amount with thousands accepted', big.ok);
+const leak = v.validateProfile(make(['Kwota: 37,15 PLN', 'Konto: 00..1234']));
+expect('real amount and account rejected', !leak.ok && leak.errors.length === 2);
+const text = v.validateProfile(make(['Lokalizacja: SKLEP', 'Jan Kowalski ▒▒▒']));
+expect('plain words flagged for review', text.ok && text.warnings.some(w => w.includes('Jan Kowalski')));
+expect('extract from e-mail', v.extractProfile('Cześć,\n' + make(['Kwota: 12,34 PLN']) + '\npozdrawiam') !== null);
+expect('no profile in text', !v.validateProfile(v.extractProfile('spam')).ok);
+expect('unknown key rejected', !v.validateProfile(JSON.stringify({ version: 1, name: 'x', package: 'a.b', rules: [rule], extra: 1 })).ok);
+console.log(failed ? failed + ' failed' : 'all passed');
+process.exit(failed ? 1 : 0);

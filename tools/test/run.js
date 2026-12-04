@@ -21,5 +21,11 @@ expect('plain words flagged for review', text.ok && text.warnings.some(w => w.in
 expect('extract from e-mail', v.extractProfile('Cześć,\n' + make(['Kwota: 12,34 PLN']) + '\npozdrawiam') !== null);
 expect('no profile in text', !v.validateProfile(v.extractProfile('spam')).ok);
 expect('unknown key rejected', !v.validateProfile(JSON.stringify({ version: 1, name: 'x', package: 'a.b', rules: [rule], extra: 1 })).ok);
+const CRLF = String.fromCharCode(13, 10);
+const wrapped = v.extractProfile('Hi' + CRLF + make(['Kwota: 12,34 PLN']).replace('"Test"', '"Test' + CRLF + 'Bank"')
+  .replace('Kwota: 12,34', 'Kwota:' + CRLF + '12,34') + CRLF);
+const parsed = v.validateProfile(wrapped);
+expect('mail line wrap inside strings undone', parsed.ok && parsed.profile.name === 'Test Bank' && parsed.profile.rules[0].example[0] === 'Kwota: 12,34 PLN');
+expect('pretty-printed JSON untouched', v.validateProfile(v.extractProfile(JSON.stringify(JSON.parse(make(['Kwota: 12,34 PLN'])), null, 2))).ok);
 console.log(failed ? failed + ' failed' : 'all passed');
 process.exit(failed ? 1 : 0);

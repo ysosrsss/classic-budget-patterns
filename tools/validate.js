@@ -30,7 +30,29 @@ var LETTER = /\p{L}/u;
 function extractProfile(text) {
   var from = text.indexOf('{');
   var to = text.lastIndexOf('}');
-  return from < 0 || to < from ? null : text.substring(from, to + 1);
+  return from < 0 || to < from ? null : unwrap(text.substring(from, to + 1));
+}
+
+/**
+ * Mail programs wrap long lines, also inside a JSON string ("Test Bank" arrives as "Test\r\nBank"). A line break is
+ * never valid inside a JSON string, so one there is undone: it becomes a space unless a space is already next to it.
+ */
+function unwrap(json) {
+  var out = '';
+  var inString = false;
+  for (var i = 0; i < json.length; i++) {
+    var c = json.charAt(i);
+    if (inString && (c === '\r' || c === '\n')) {
+      while (i + 1 < json.length && (json.charAt(i + 1) === '\r' || json.charAt(i + 1) === '\n')) i++;
+      var next = json.charAt(i + 1);
+      if (out.charAt(out.length - 1) !== ' ' && next !== ' ') out += ' ';
+      continue;
+    }
+    out += c;
+    if (c === '\\' && inString) { out += json.charAt(++i); continue; }
+    if (c === '"') inString = !inString;
+  }
+  return out;
 }
 
 function validateProfile(text) {

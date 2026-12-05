@@ -14,6 +14,13 @@ transakcjach jednego banku lub aplikacji płatniczej: kwotę, płatnika i konto.
 | [PKO Bank Polski · IKO](profiles/pl/iko.json) | `pl.pkobp.iko` | from description / z opisu |
 | [Revolut · płatności po polsku](profiles/pl/revolut-pl.json) | `com.revolut.revolut` | from description / z opisu |
 
+In the app (Classic Budget Plus 1.0.5 and later): **Notification profiles → Browse the profile catalog…** lists these
+profiles, installed bank apps first, and imports the one you pick. The list comes from
+[profiles/index.json](profiles/index.json), written by `node tools/index.js`; `node tools/test/run.js` checks it.
+
+PL: w aplikacji (od 1.0.5) **Profile powiadomień → Przeglądaj katalog profili…** pokazuje te profile, najpierw
+zainstalowane aplikacje banków, i importuje wybrany.
+
 - **checked / sprawdzony**: confirmed with real notifications on a phone.
 - **described / z opisu**: written from a description of the notification layout and not confirmed yet.
 

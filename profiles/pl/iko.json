@@ -92,6 +92,17 @@
       "account": "Na koncie: {value}",
       "memo": "Tytuł: {value}",
       "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Obciążenie konta",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value} Spłata kredytu",
+      "sign": "negative",
+      "payee": "@title",
+      "account": "Na koncie: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
     }
   ],
   "about": {

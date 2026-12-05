@@ -27,5 +27,9 @@ const wrapped = v.extractProfile('Hi' + CRLF + make(['Kwota: 12,34 PLN']).replac
 const parsed = v.validateProfile(wrapped);
 expect('mail line wrap inside strings undone', parsed.ok && parsed.profile.name === 'Test Bank' && parsed.profile.rules[0].example[0] === 'Kwota: 12,34 PLN');
 expect('pretty-printed JSON untouched', v.validateProfile(v.extractProfile(JSON.stringify(JSON.parse(make(['Kwota: 12,34 PLN'])), null, 2))).ok);
+const idx = require('../index.js');
+const onDisk = fs.readFileSync(path.join(__dirname, '../../profiles/index.json'), 'utf8').split(String.fromCharCode(13)).join('');
+expect('profiles/index.json matches the profile files', onDisk === idx.build());
+expect('index paths are country/file.json', JSON.parse(onDisk).profiles.every(e => /^[a-z]{2}\/[a-z0-9][a-z0-9-]{0,60}\.json$/.test(e.path)));
 console.log(failed ? failed + ' failed' : 'all passed');
 process.exit(failed ? 1 : 0);

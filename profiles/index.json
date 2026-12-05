@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "path": "pl/iko.json",
+      "name": "PKO Bank Polski · IKO",
+      "package": "pl.pkobp.iko",
+      "status": "described",
+      "rules": 8
+    },
+    {
+      "path": "pl/revolut-pl.json",
+      "name": "Revolut · płatności po polsku",
+      "package": "com.revolut.revolut",
+      "status": "described",
+      "rules": 1
+    }
+  ]
+}

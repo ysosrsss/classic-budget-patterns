@@ -67,6 +67,7 @@
       "amount": "Kwota: {value}",
       "sign": "unsigned",
       "payee": "Miejsce: {value}",
+      "account": "{rest} do konta {value}",
       "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
     },
     {

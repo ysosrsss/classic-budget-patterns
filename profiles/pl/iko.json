@@ -104,6 +104,39 @@
       "payee": "@title",
       "account": "Na koncie: {value}",
       "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Obciążenie konta",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value} KREDYT - SPŁATA RATY",
+      "sign": "negative",
+      "payee": "@title",
+      "account": "Na koncie: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Obciążenie konta",
+      "body": "bigText",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "- {value} Obciążenie",
+      "sign": "unsigned",
+      "payee": "Odbiorca: {value}",
+      "account": "Na koncie: {value}",
+      "example": [
+        "-12,34 PLN Obciążenie",
+        "",
+        "",
+        "Odbiorca: SKLEP ",
+        "",
+        "Tytuł: ▒▒▒ ",
+        "",
+        "Na koncie: 00..0000",
+        "",
+        "Stan konta po transakcji:+00000,00 ▒▒▒"
+      ]
     }
   ],
   "about": {

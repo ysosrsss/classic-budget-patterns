@@ -6,7 +6,7 @@
       "name": "PKO Bank Polski · IKO",
       "package": "pl.pkobp.iko",
       "status": "described",
-      "rules": 8
+      "rules": 10
     },
     {
       "path": "pl/revolut-pl.json",

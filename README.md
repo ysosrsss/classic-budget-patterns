@@ -18,6 +18,10 @@ In the app (Classic Budget Plus 1.0.5 and later): **Notification profiles → Br
 profiles, installed bank apps first, and imports the one you pick. The list comes from
 [profiles/index.json](profiles/index.json), written by `node tools/index.js`; `node tools/test/run.js` checks it.
 
+A file named `<name>-f2.json` is a newer version of `<name>.json` that uses fields only Classic Budget Plus 1.0.6 and
+later read (for example `remittancePayeeStrip`, which removes the country code the bank glues to a shop name). The
+index lists it under `variants` of `<name>.json`: 1.0.6 imports the `-f2` file, 1.0.5 keeps importing `<name>.json`.
+
 PL: w aplikacji (od 1.0.5) **Profile powiadomień → Przeglądaj katalog profili…** pokazuje te profile, najpierw
 zainstalowane aplikacje banków, i importuje wybrany.
 

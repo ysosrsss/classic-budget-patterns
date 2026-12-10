@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "name": "PKO Bank Polski · IKO",
+  "package": "pl.pkobp.iko",
+  "bankMatch": {
+    "bank": "PKO Bank Polski",
+    "purchaseCodes": "BLIK-CONTACTLESS-PAYMENT|BLIK-PAYMENT|PAYCARD-TRANSFER|MOBILE-PAYMENT-POS-NO-CARD-TX-CODE|CARD-PAYMENT",
+    "genericPayees": "BLIK|Karta",
+    "blockedTransferCodes": "BLIK-P2P-TRANSFER|MOBILE-PAYMENT-C2C|MOBILE-PAYMENT-C2C-EXTERNAL|STANDING-ORDER|DIRECT-DEBIT|LOAN-PAYOFF",
+    "typeLabels": "BLIK-CONTACTLESS-PAYMENT=BLIK|BLIK-PAYMENT=BLIK|BLIK-P2P-TRANSFER=Przelew na telefon|MOBILE-PAYMENT-POS-NO-CARD-TX-CODE=Płatność telefonem|MOBILE-PAYMENT-POS-RETURN=Zwrot płatności telefonem|PAYCARD-TRANSFER=Przelew z karty|CARD-PAYMENT=Płatność kartą|STANDING-ORDER=Zlecenie stałe|TRANSFER=Przelew|TRANSFER-IN=Przelew przychodzący|MOBILE-PAYMENT-C2C=Przelew na telefon|MOBILE-PAYMENT-C2C-EXTERNAL=Przelew na telefon|DIRECT-DEBIT=Polecenie zapłaty|LOAN-PAYOFF=Spłata kredytu",
+    "remittancePayeeCodes": "CARD-PAYMENT",
+    "remittancePayeeStrip": "(?<=[A-Z0-9])[A-Z]{2}$"
+  },
+  "rules": [
+    {
+      "title": "Blokada kwoty pod transakcję",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "Kwota: {value}",
+      "sign": "unsigned",
+      "payee": "Lokalizacja: {value}",
+      "stripPayee": "BLIK ZBLIŻENIOWY:",
+      "account": "Konto: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Obciążenie konta",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value} Przelew z konta",
+      "sign": "negative",
+      "payee": "Odbiorca: {value}",
+      "account": "Na koncie: {value}",
+      "memo": "Tytuł: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Systematyczne uznanie",
+      "body": "any",
+      "direction": "in",
+      "currency": "PLN",
+      "amount": "{value} Przelew na konto",
+      "sign": "positive",
+      "payee": "Nadawca: {value}",
+      "account": "Na konto: {value}",
+      "memo": "Tytuł: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Blokada kwoty pod transakcję BLIK",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "Kwota: {value}",
+      "sign": "unsigned",
+      "payee": "Lokalizacja: {value}",
+      "stripPayee": "BLIK INTERNET:",
+      "account": "Konto: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Autoryzacja transakcji kartą",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "Kwota: {value}",
+      "sign": "unsigned",
+      "payee": "Miejsce: {value}",
+      "account": "{rest} do konta {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Uznanie konta",
+      "body": "any",
+      "direction": "in",
+      "currency": "PLN",
+      "amount": "{value} Przelew na telefon - odebrany",
+      "sign": "positive",
+      "payee": "Nadawca: {value}",
+      "account": "Na koncie: {value}",
+      "memo": "Tytuł: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Obciążenie konta",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value} Przelew na telefon - wysłany",
+      "sign": "negative",
+      "payee": "Odbiorca: {value}",
+      "account": "Na koncie: {value}",
+      "memo": "Tytuł: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Obciążenie konta",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value} Spłata kredytu",
+      "sign": "negative",
+      "payee": "@title",
+      "account": "Na koncie: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Obciążenie konta",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value} KREDYT - SPŁATA RATY",
+      "sign": "negative",
+      "payee": "@title",
+      "account": "Na koncie: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
+      "title": "Obciążenie konta",
+      "body": "bigText",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "- {value} Obciążenie",
+      "sign": "unsigned",
+      "payee": "Odbiorca: {value}",
+      "account": "Na koncie: {value}",
+      "example": [
+        "-12,34 PLN Obciążenie",
+        "",
+        "",
+        "Odbiorca: SKLEP ",
+        "",
+        "Tytuł: ▒▒▒ ",
+        "",
+        "Na koncie: 00..0000",
+        "",
+        "Stan konta po transakcji:+00000,00 ▒▒▒"
+      ]
+    }
+  ],
+  "about": {
+    "status": "described"
+  }
+}

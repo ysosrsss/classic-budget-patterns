@@ -31,5 +31,13 @@ const idx = require('../index.js');
 const onDisk = fs.readFileSync(path.join(__dirname, '../../profiles/index.json'), 'utf8').split(String.fromCharCode(13)).join('');
 expect('profiles/index.json matches the profile files', onDisk === idx.build());
 expect('index paths are country/file.json', JSON.parse(onDisk).profiles.every(e => /^[a-z]{2}\/[a-z0-9][a-z0-9-]{0,60}\.json$/.test(e.path)));
+const index = JSON.parse(onDisk);
+expect('variant paths are country/file-fN.json of the same country', index.profiles.every(e => (e.variants || []).every(x =>
+  Number.isInteger(x.format) && x.format >= 2 && /^[a-z]{2}\/[a-z0-9][a-z0-9-]{0,60}-f[0-9]+\.json$/.test(x.path) && x.path.slice(0, 3) === e.path.slice(0, 3))));
+const strip = JSON.stringify({ version: 1, name: 'x', package: 'a.b', rules: [Object.assign({}, rule, { example: ['Kwota: 12,34 PLN'] })],
+  bankMatch: { remittancePayeeStrip: '(?<=[A-Z0-9])[A-Z]{2}$' } });
+const stripped = v.validateProfile(strip);
+expect('shop-name strip accepted with a format 2 note', stripped.ok && stripped.warnings.some(w => w.includes('-f2')));
+expect('broken shop-name strip rejected', !v.validateProfile(strip.replace('[A-Z]{2}$', '[A-Z{2}$')).ok);
 console.log(failed ? failed + ' failed' : 'all passed');
 process.exit(failed ? 1 : 0);

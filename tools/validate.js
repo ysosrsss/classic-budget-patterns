@@ -15,7 +15,10 @@ var PROFILE_KEYS = ['version', 'name', 'package', 'rules', 'bankMatch', 'about']
 var RULE_FIELDS = ['title', 'body', 'direction', 'currency', 'amount', 'sign', 'payee',
   'stripPayee', 'account', 'memo', 'date', 'exclude', 'symbol', 'digits', 'decimal'];
 var REQUIRED = ['title', 'amount', 'payee', 'currency', 'direction'];
-var BANK_FIELDS = ['bank', 'purchaseCodes', 'genericPayees', 'blockedTransferCodes', 'typeLabels', 'remittancePayeeCodes'];
+var BANK_FIELDS = ['bank', 'purchaseCodes', 'genericPayees', 'blockedTransferCodes', 'typeLabels', 'remittancePayeeCodes',
+  'remittancePayeeStrip'];
+/** Fields that apps before format 2 (Classic Budget Plus 1.0.5) reject: in the catalog only in a <name>-f2.json variant. */
+var FORMAT2_BANK_FIELDS = ['remittancePayeeStrip'];
 var ABOUT_FIELDS = ['app', 'patch', 'status'];
 var STATUSES = ['checked', 'described'];
 var HIDDEN = '▒▒▒';
@@ -79,6 +82,10 @@ function validateProfile(text) {
     else {
       onlyKeys(bank, BANK_FIELDS, 'bankMatch', errors);
       BANK_FIELDS.forEach(function (k) { str(bank, k, false, k === 'typeLabels' ? 2000 : 1000, 'bankMatch.' + k, errors); });
+      if (typeof bank.remittancePayeeStrip === 'string') {
+        try { new RegExp(bank.remittancePayeeStrip); } catch (e) { errors.push('bankMatch.remittancePayeeStrip: niepoprawne wyrażenie regularne.'); }
+        warnings.push('bankMatch.remittancePayeeStrip czytają aplikacje od 1.0.6 (format 2): w katalogu ten profil będzie wariantem …-f2.json, a starsze aplikacje dostaną plik bez tego pola.');
+      }
     }
   }
   if ('about' in profile) {
@@ -219,5 +226,6 @@ function report(result) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { extractProfile: extractProfile, validateProfile: validateProfile, report: report, unmaskedDigits: unmaskedDigits };
+  module.exports = { extractProfile: extractProfile, validateProfile: validateProfile, report: report, unmaskedDigits: unmaskedDigits,
+    FORMAT2_BANK_FIELDS: FORMAT2_BANK_FIELDS };
 }

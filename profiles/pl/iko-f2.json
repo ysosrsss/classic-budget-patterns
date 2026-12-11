@@ -37,6 +37,18 @@
       "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
     },
     {
+      "title": "Obciążenie konta",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value} Przelew z karty",
+      "sign": "negative",
+      "payee": "Odbiorca: {value}",
+      "account": "Na koncie: {value}",
+      "memo": "Tytuł: {value}",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem|Saldo spadło poniżej"
+    },
+    {
       "title": "Systematyczne uznanie",
       "body": "any",
       "direction": "in",

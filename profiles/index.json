@@ -6,7 +6,7 @@
       "name": "PKO Bank Polski · IKO",
       "package": "pl.pkobp.iko",
       "status": "described",
-      "rules": 11,
+      "rules": 12,
       "variants": [
         {
           "format": 2,

@@ -17,6 +17,16 @@
       "sign": "unsigned",
       "payee": "{rest} w: {value}",
       "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem"
+    },
+    {
+      "title": "*",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{rest}Wydano {value}",
+      "sign": "unsigned",
+      "payee": "@title",
+      "exclude": "Odrzucono płatność|Płatność kartą została cofnięta|Otrzymujesz z powrotem"
     }
   ],
   "about": {

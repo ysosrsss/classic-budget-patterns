@@ -6,7 +6,13 @@
       "name": "Erste Bank Polska · aplikacja Erste",
       "package": "pl.bzwbk.bzwbk24",
       "status": "described",
-      "rules": 4
+      "rules": 4,
+      "variants": [
+        {
+          "format": 3,
+          "path": "pl/erste-f3.json"
+        }
+      ]
     },
     {
       "path": "pl/iko.json",

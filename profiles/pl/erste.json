@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "Erste Bank Polska · aplikacja Erste",
+  "package": "pl.bzwbk.bzwbk24",
+  "rules": [
+    {
+      "title": "Płatność kartą",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value}",
+      "sign": "negative",
+      "payee": "@title",
+      "exclude": "odrzucon|anulowan"
+    },
+    {
+      "title": "Płatność BLIKIEM",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value} z konta {rest}",
+      "sign": "unsigned",
+      "payee": "@title",
+      "exclude": "odrzucon|anulowan"
+    },
+    {
+      "title": "Płatność z konta",
+      "body": "any",
+      "direction": "out",
+      "currency": "PLN",
+      "amount": "{value} z konta {rest}",
+      "sign": "unsigned",
+      "payee": "@title",
+      "exclude": "odrzucon|anulowan"
+    },
+    {
+      "title": "Wpływ na konto",
+      "body": "any",
+      "direction": "in",
+      "currency": "PLN",
+      "amount": "{value} na konto {rest}",
+      "sign": "unsigned",
+      "payee": "@title"
+    }
+  ],
+  "about": {
+    "status": "described"
+  }
+}

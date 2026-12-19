@@ -2,6 +2,13 @@
   "version": 1,
   "profiles": [
     {
+      "path": "pl/erste.json",
+      "name": "Erste Bank Polska · aplikacja Erste",
+      "package": "pl.bzwbk.bzwbk24",
+      "status": "described",
+      "rules": 4
+    },
+    {
       "path": "pl/iko.json",
       "name": "PKO Bank Polski · IKO",
       "package": "pl.pkobp.iko",

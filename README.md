@@ -11,6 +11,7 @@ transakcjach jednego banku lub aplikacji płatniczej: kwotę, płatnika i konto.
 
 | Profile | App package | Status |
 |---|---|---|
+| [Erste Bank Polska · aplikacja Erste](profiles/pl/erste.json) | `pl.bzwbk.bzwbk24` | from description / z opisu |
 | [PKO Bank Polski · IKO](profiles/pl/iko.json) | `pl.pkobp.iko` | from description / z opisu |
 | [Revolut · płatności po polsku](profiles/pl/revolut-pl.json) | `com.revolut.revolut` | from description / z opisu |
 
